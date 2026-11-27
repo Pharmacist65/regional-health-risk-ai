@@ -1416,6 +1416,7 @@
         renderFacilityDirectory();
       });
       const loadingState = byId("loading-state");
+      ["scope-select", "area-select", "metric-select"].forEach((id) => { byId(id).disabled = false; });
       loadingState.classList.add("is-hidden");
       loadingState.hidden = true;
     } catch (error) {

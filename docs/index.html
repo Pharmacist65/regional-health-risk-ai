@@ -24,7 +24,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:video"
-      content="https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-linkedin.mp4"
+      content="https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-motion.mp4"
     />
     <meta property="og:video:type" content="video/mp4" />
     <meta property="og:video:width" content="1920" />
@@ -88,7 +88,7 @@
         <form class="control-dock" aria-label="Regional data controls">
           <label class="control-group country-group">
             <span class="control-label">Data view</span>
-            <select id="scope-select" aria-label="Data view">
+            <select id="scope-select" aria-label="Data view" disabled>
               <option value="USA" selected>USA · states</option>
               <option value="UK">England · regions</option>
               <option value="World">World · 70 countries</option>
@@ -101,11 +101,11 @@
           </label>
           <label class="control-group">
             <span class="control-label">Area</span>
-            <select id="area-select"></select>
+            <select id="area-select" disabled></select>
           </label>
           <label class="control-group">
             <span class="control-label">Indicator</span>
-            <select id="metric-select"></select>
+            <select id="metric-select" disabled></select>
           </label>
           <label class="control-group" id="atlas-year-control" hidden><span class="control-label">Observation year</span><select id="atlas-year-select"></select></label>
           <p class="coverage-note" id="coverage-note"></p>

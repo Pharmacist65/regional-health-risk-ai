@@ -1,6 +1,6 @@
 # Regional Preventive Health Analytics
 
-**Updated 27 November 2026:** US BRFSS disease histories now extend to 2025 where published. Added a separate international country explorer: **70 countries, 14 indicators, 19,507 observations**, covering Europe, MENA, Canada and Japan, plus a US national reference. Source dates, same-year comparisons, missingness, CSV export and provenance are visible. [International methodology](docs/international_methodology.md).
+**Updated 27 November 2026:** US BRFSS disease histories now extend to 2025 where published. Added country lenses directly to the main interactive 3D globe: **70 countries, 14 indicators, 19,507 observations**, covering Europe, MENA, Canada and Japan, plus a US national reference. Source dates, same-year comparisons, missingness, CSV export and provenance are visible. [International methodology](docs/international_methodology.md).
 
 [![Tests](https://github.com/Pharmacist65/regional-health-risk-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Pharmacist65/regional-health-risk-ai/actions/workflows/tests.yml)
 
@@ -14,7 +14,7 @@ population, spending and healthcare access in one auditable regional view.
 > hypotheses are not causal findings.
 
 [Open the live England/USA regional explorer](https://pharmacist65.github.io/regional-health-risk-ai/)
-| [Watch the 112-second US walkthrough](https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-linkedin.mp4)
+| [Watch the 90-second globe walkthrough](https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-motion.mp4)
 
 [![Regional signal atlas showing California adult obesity signals](docs/images/social_preview.jpg)](https://pharmacist65.github.io/regional-health-risk-ai/)
 

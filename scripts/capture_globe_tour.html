@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Atlas motion capture</title>
+<style>body{margin:0;background:#071d18;color:#e6fff5;font:18px Arial}header{height:64px;display:flex;align-items:center;gap:30px;padding:0 30px}button{font:inherit;padding:10px 24px}canvas{width:100%;max-height:calc(100vh - 70px);object-fit:contain}iframe{position:absolute;left:0;top:70px;width:1440px;height:900px;opacity:1;pointer-events:none;z-index:-1}</style>
+<header><button id="record" disabled>Preparing globe…</button><span id="status">Loading the real dashboard and data.</span></header>
+<iframe id="site" src="site/index.html"></iframe><canvas id="output" width="1920" height="1080"></canvas>
+<script>
+const canvas=document.getElementById('output'),ctx=canvas.getContext('2d'),button=document.getElementById('record'),status=document.getElementById('status');
+let menaSwitched=false;let api,globe,selected='TX',metric='diabetes',time=0,cursor=null,ring=0,stage=-1,loaded=false;
+const ease=t=>t*t*(3-2*t); const mint='#58e5b1',white='#f2faf6',muted='#9ebbb0';
+const cameras=[[0,25,45,2.9],[6,27,-45,2.7],[12,36,-98,1.45],[18,32,-99,1.3],[24,31,-96,1.4],[31,29,-86,1.4],[38,36,-113,1.4],[46,40,-75,2.7],[49,48,11,1.85],[53,27,45,1.85],[55,28,70,2.6]];
+function cameraAt(t){let i=cameras.findIndex(k=>k[0]>t);if(i<0)i=cameras.length-1;const a=cameras[Math.max(i-1,0)],b=cameras[i],u=ease(Math.min(1,Math.max(0,(t-a[0])/Math.max(1,b[0]-a[0]))));api.camera(a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u,0);}
+function set(country,code,key){selected=code;metric=key;api.select(country,code,key);api.freeze();}
+function stateStage(t){const next=t<7?0:t<12?1:t<18?2:t<24?3:t<31?4:t<38?5:t<46?6:t<53?7:8;if(next===stage)return;stage=next;
+ if(stage===0)set('USA','TX','diabetes');if(stage===1)set('USA','TX','diabetes');if(stage===2){api.clickRegion('TX');selected='TX';}
+ if(stage===3)set('USA','TX','obesity');if(stage===4){api.clickRegion('FL');selected='FL';}
+ if(stage===5){set('USA','CA','diabetes');api.clickRegion('CA');}
+ if(stage===6){set('USA','NY','depression');api.clickRegion('NY');}
+ if(stage===7){api.global('Europe','DEU');api.freeze();}
+}
+function text(value,x,y,size=30,color=white,weight='400'){ctx.fillStyle=color;ctx.font=`${weight} ${size}px Arial`;ctx.fillText(value,x,y);}
+function wrap(value,x,y,width,size,color=white,weight='400'){ctx.font=`${weight} ${size}px Arial`;let line='',yy=y;for(const word of value.split(' ')){const test=(line+' '+word).trim();if(ctx.measureText(test).width>width&&line){text(line,x,yy,size,color,weight);line=word;yy+=size*1.18;}else line=test;}text(line,x,yy,size,color,weight);}
+function box(x,y,w,h,fill,stroke=null){ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();}}
+function metricLabel(k){return({diabetes:'Diabetes',obesity:'Obesity',depression:'Depression'})[k]||k;}
+function cursorAt(lat,lng,t){const p=globe.getScreenCoords(lat,lng);return{x:690+p.x*1.22,y:90+p.y*1.22,t};}
+function drawCursor(p,pulse=0){ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#fff';ctx.strokeStyle='#10392c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,32);ctx.lineTo(9,23);ctx.lineTo(17,40);ctx.lineTo(24,36);ctx.lineTo(16,20);ctx.lineTo(30,20);ctx.closePath();ctx.fill();ctx.stroke();if(pulse>0){ctx.beginPath();ctx.arc(0,0,12+pulse*38,0,Math.PI*2);ctx.strokeStyle=`rgba(88,229,177,${1-pulse})`;ctx.lineWidth=4;ctx.stroke();}ctx.restore();}
+function paint(t){stateStage(t);if(t>=50&&!menaSwitched){menaSwitched=true;api.global('MENA','SAU');api.freeze();}cameraAt(t);const s=api.state,e=s.data.countries[s.country].entities.find(e=>e.area_code===s.areaCode),m=e.metrics[s.metric];
+ ctx.fillStyle='#07130f';ctx.fillRect(0,0,1920,1080);ctx.strokeStyle='#0d2a21';ctx.lineWidth=1;for(let x=0;x<1920;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1080);ctx.stroke();}for(let y=0;y<1080;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1920,y);ctx.stroke();}
+ globe.controls().update();globe.camera().lookAt(0,0,0);globe.camera().updateMatrixWorld();globe.renderer().render(globe.scene(),globe.camera());const source=globe.renderer().domElement;ctx.drawImage(source,690,90,globe.width()*1.22,globe.height()*1.22);
+ ctx.fillStyle=mint;ctx.fillRect(72,55,10,34);text('REGIONAL HEALTH ATLAS',100,82,27,mint,'700');text('OFFICIAL OPEN DATA',1510,80,23,muted);
+ const headings=['A world of data. A clearer perspective.','Find the country.','Find your state.','Change the disease. Reveal the pattern.','Move across the map.','Keep the real data year in view.','Different states. Different questions.','Then widen your perspective.','Explore. Compare. Trace.'];
+ wrap(headings[stage],78,216,650,66,white,'700');
+ if(stage===0){wrap('Population health, brought into focus.',82,470,550,35,muted);text('50 states + Washington, D.C.',82,650,29,mint,'700');text('Country-level evidence beyond the U.S.',82,710,27,muted);}
+ else if(stage>=7){text('70',80,500,112,white,'700');text('COUNTRIES',84,548,27,mint,'700');text('14 indicators',84,630,43,white,'700');wrap('Europe · MENA · Canada · Japan',84,715,560,32,muted);}
+ else {
+  box(78,412,580,94,'#0d2c22','#285744');text(s.country==='USA'?'UNITED STATES / '+e.area_name.toUpperCase():'ENGLAND / '+e.area_name.toUpperCase(),102,450,23,mint,'700');text('Click the map to select an area',102,486,21,muted);
+  box(78,535,580,85,'#0b251d','#285744');text('INDICATOR',102,564,18,muted);text(metricLabel(s.metric),102,601,30,white,'700');text('⌄',610,594,30,mint);
+  text(Number(m.latest_value).toFixed(1)+'%',80,735,94,white,'700');text(m.latest_period+' / '+(s.country==='USA'?'Age-adjusted adult prevalence':'QOF registered prevalence'),84,783,23,mint);
+  if(stage===2){text('3.16m estimated adults',84,855,31,white,'700');text('Crude rate × same-year population',84,896,22,muted);}
+  if(stage===5){text('Actual observation year, always visible.',84,858,25,muted);}
+  if(stage===3&&t<21){box(78,626,580,153,'#154335',mint);['Diabetes','Obesity','Depression'].forEach((v,i)=>text(v,103,664+i*43,27,i===1?mint:white,i===1?'700':'400'));}
+ }
+ if(stage>=1&&stage<=6){const coords=stage===4?[27.7,-81.5]:stage===5?[36.5,-119.5]:stage===6?[42.2,-75.2]:[31.1,-99.2];const p=cursorAt(coords[0],coords[1],t);const start=[12,18,24,31,38][Math.max(0,stage-2)]||7;const pulse=Math.max(0,(t-start)%4);if(stage===3){p.x=580;p.y=590;drawCursor(p,t<19?(t-18):0);}else drawCursor(p,pulse<.8?pulse/.8:0);if(stage===2||stage===4||stage===5||stage===6){box(p.x+36,p.y-53,240,65,'#0e3528','#58e5b1');text(e.area_name,p.x+51,p.y-24,24,white,'700');text(m.latest_period,p.x+51,p.y,20,mint);}}
+ ctx.fillStyle='#04100c';ctx.fillRect(0,988,1920,92);text('LIVE WEBGL GLOBE · ACTUAL DASHBOARD DATA',78,1045,21,muted);text('Select a state. Follow the evidence.',1320,1045,23,mint);ctx.fillStyle=mint;ctx.fillRect(0,984,1920*Math.min(t/55,1),3);
+}
+async function ready(){try{api=document.getElementById('site').contentWindow.captureAtlas;if(!api?.state.atlas.globe){setTimeout(ready,500);return;}globe=api.state.atlas.globe;globe.renderer().setPixelRatio(1);globe.controls().enableDamping=false;api.freeze();globe.resumeAnimation();button.disabled=false;button.textContent='Record globe tour';status.textContent='Ready. 55 seconds of native WebGL movement.';loaded=true;paint(0);}catch(e){status.textContent=e.message;setTimeout(ready,1000);}}
+button.onclick=()=>{button.disabled=true;const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';const stream=canvas.captureStream(0),recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:16000000}),chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=async()=>{status.textContent='Saving capture…';const blob=new Blob(chunks,{type:mime});await fetch('/capture-output',{method:'POST',body:blob});status.textContent='Capture saved: globe-motion.webm';button.textContent='Capture complete';};recorder.start(1000);let frame=0;function loop(){time=frame/30;paint(Math.min(time,55));stream.getVideoTracks()[0].requestFrame();status.textContent='Rendering frame '+frame+' / 1650';frame++;if(frame<=1650)setTimeout(loop,40);else setTimeout(()=>recorder.stop(),300);}loop();};ready();
+</script>

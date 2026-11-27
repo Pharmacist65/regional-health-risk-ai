@@ -1,0 +1,87 @@
+1
+00:00:00,150 --> 00:00:03,898
+Health data is everywhere. The next step is seeing where prevention questions
+
+2
+00:00:03,898 --> 00:00:04,190
+begin.
+
+3
+00:00:07,150 --> 00:00:11,181
+Start with the United States. Move across the map, select a state, and bring
+
+4
+00:00:11,181 --> 00:00:13,197
+its public health evidence into focus.
+
+5
+00:00:18,149 --> 00:00:22,404
+Choose diabetes. Switch to obesity. Then move from Texas to Florida. The
+
+6
+00:00:22,404 --> 00:00:26,245
+indicator, state profile, and comparison context update together.
+
+7
+00:00:31,149 --> 00:00:35,059
+In Texas, examine population burden beside prevalence. Age adjusted rates
+
+8
+00:00:35,059 --> 00:00:39,289
+support comparison. Estimated affected adults use crude prevalence and the same
+
+9
+00:00:39,289 --> 00:00:40,575
+year's adult population.
+
+10
+00:00:42,149 --> 00:00:45,912
+Look beyond the rate. Compare listed hospitals, health center sites, and
+
+11
+00:00:45,912 --> 00:00:49,832
+pharmacies per resident. Explore public care directories and their official
+
+12
+00:00:49,832 --> 00:00:50,250
+sources.
+
+13
+00:00:52,149 --> 00:00:56,158
+Follow the observed history. Compare states in the same year. Inspect short
+
+14
+00:00:56,158 --> 00:01:00,114
+horizon trend projections, clearly separated from observations, with model
+
+15
+00:01:00,114 --> 00:01:02,680
+diagnostics and an exploratory uncertainty band.
+
+16
+00:01:04,150 --> 00:01:08,105
+California's latest annual observation is twenty twenty four. The actual data
+
+17
+00:01:08,105 --> 00:01:10,725
+year is always visible. Newer never means invented.
+
+18
+00:01:13,150 --> 00:01:17,408
+Broaden the view across Europe, MENA, Canada and Japan. Seventy countries.
+
+19
+00:01:17,408 --> 00:01:21,493
+Fourteen indicators. Source definitions, missing data, and downloadable
+
+20
+00:01:21,493 --> 00:01:22,011
+evidence.
+
+21
+00:01:23,150 --> 00:01:27,588
+Explore the Regional Health Atlas. Select a state. Follow the evidence. Start a
+
+22
+00:01:27,588 --> 00:01:28,711
+better conversation.
