@@ -105,7 +105,7 @@ def test_us_burden_uses_crude_prevalence_and_same_year_adult_population():
         for metric in entity["metrics"].values():
             burden = metric["burden"]
             assert burden["kind"] == "modelled"
-            assert burden["population_year"] == 2023
+            assert burden["population_year"] == int(metric["latest_period"])
             assert burden["lower"] <= burden["value"] <= burden["upper"]
             assert burden["value"] == round(
                 burden["denominator"] * burden["prevalence"] / 100

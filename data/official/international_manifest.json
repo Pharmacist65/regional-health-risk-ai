@@ -1,0 +1,211 @@
+{
+  "retrieved_at": "2026-11-27",
+  "inputs": [
+    {
+      "file": "countries.json",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+      "last_updated": null,
+      "total": 296
+    },
+    {
+      "file": "SP.POP.TOTL.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "6b2b5b05733e54be086e9c73d56d9e3a5dd87805ceb8c1439d2a3074e2732c59",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SP.POP.TOTL.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json&source=2",
+      "sha256": "2f8491efc00bf2c0995112ff8e87aba69e5e9d22d0880b22f7e3a4ec757ba05c",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SP.DYN.LE00.IN.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "9c4d88860bd49ff18d0866e302f596491925f46cb142d09b4d35077d138a41a8",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SP.DYN.LE00.IN.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SP.DYN.LE00.IN?format=json&source=2",
+      "sha256": "a39cb6fddfbbb953053690366243dffe77a266c4deae79c46ce5a06da9f5fc31",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.STA.DIAB.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.STA.DIAB.ZS?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "f11d62b5b350d3a2210f81f53f2fedd776ee6e949a26afad2956f9703ff61e80",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.STA.DIAB.ZS.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.STA.DIAB.ZS?format=json&source=2",
+      "sha256": "09118a6b43986bfdbeaa1881917ce8e0b51833391be1f944e066f1d9ac82138d",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.DYN.NCOM.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.DYN.NCOM.ZS?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "350dca9228d0f56c9cce4a995d6fd72563f4132a69bf732565c9db1707f53bdd",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.DYN.NCOM.ZS.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.DYN.NCOM.ZS?format=json&source=2",
+      "sha256": "cbde7696f96a39f8daab83504c006da1b6401327710a570140ce58135026961a",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.XPD.CHEX.PC.CD.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.XPD.CHEX.PC.CD?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "1f99ca6655d0964ccf67ff1f03e38dab97888ee864a027a243551faef7d25809",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.XPD.CHEX.PC.CD.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.XPD.CHEX.PC.CD?format=json&source=2",
+      "sha256": "f45956f12f92fb4ac9b4d3c6c22c8ffc4699cda152dcc5af0d9cb1ad53258683",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.XPD.CHEX.PP.CD.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.XPD.CHEX.PP.CD?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "2bd458e3eccfe8a4a07bd45597aab5b2d7a73803e190a2d70538ac217f22a09c",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.XPD.CHEX.PP.CD.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.XPD.CHEX.PP.CD?format=json&source=2",
+      "sha256": "9ab014aabf371ce3bdc11ad8a0b081431e306d627da9dc0f53dd68d089d82a20",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.XPD.CHEX.GD.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "e5b00e3acd2e19013933e7633ec3a224cd6d3567a620480fc5a716486009893e",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.XPD.CHEX.GD.ZS.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.XPD.CHEX.GD.ZS?format=json&source=2",
+      "sha256": "cb5e886f95a04557929a38257085e6a03e98006e38e78c2e33d872ab84fc0f05",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.XPD.OOPC.CH.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.XPD.OOPC.CH.ZS?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "2751143a0a370ea521d7829a3cc2cec3d62aa677a376a3655e6c02814fcbc9de",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.XPD.OOPC.CH.ZS.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.XPD.OOPC.CH.ZS?format=json&source=2",
+      "sha256": "e0c4d378d0980a3b4f6dde564f6ea82ebdffe2d07895f17b4d392af44c6db6c8",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.MED.PHYS.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.MED.PHYS.ZS?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "024f0886b0d5f71dd84f97137d651e3cd00af7b726114e354d2d69aa4e0523db",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.MED.PHYS.ZS.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.MED.PHYS.ZS?format=json&source=2",
+      "sha256": "22cea85f8a0b5944d14beaa3f9b5e97d343ddc4be758689187681ec7a9fe3ea0",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.MED.NUMW.P3.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.MED.NUMW.P3?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "8b9bc8eb7a19b963bb6ca5e0094d0a311ff17b61c506c1e2245c4f370129e094",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.MED.NUMW.P3.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.MED.NUMW.P3?format=json&source=2",
+      "sha256": "ded4cfe5aeab4baa1b7d7ef46425c3ebbe675878dec1b0b5c302ba470cbe48f3",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.MED.BEDS.ZS.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.MED.BEDS.ZS?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "ee52744b1c11acd319d1f4a74840d9ec7735a61a4e5e7143a9f57f6a358949ea",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.MED.BEDS.ZS.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.MED.BEDS.ZS?format=json&source=2",
+      "sha256": "7739f9616144297442cdfb76a4bd55210f8ad1789f6f16a28995f05c30368517",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH_UHC_SCI.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH_UHC_SCI?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "90aff5cddd44dfd0ef94f0aceae232fb97ea08413842ff88805fb6bae4f06175",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH_UHC_SCI.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH_UHC_SCI?format=json&source=2",
+      "sha256": "71ca634941056adc82ec5061c39fe36f6bd592fea98524766dfa843a1500ce8f",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "SH.PRV.SMOK.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/SH.PRV.SMOK?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "31d9a67174621f0d7f48c049c9e676f333c1ad2af125f34de45443fd10c1dc06",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "SH.PRV.SMOK.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/SH.PRV.SMOK?format=json&source=2",
+      "sha256": "1c9830f74eb651c116eb866a569d65d0dbe916461b3af5edb5306d224b20b8c0",
+      "last_updated": null,
+      "total": 1
+    },
+    {
+      "file": "EN.ATM.PM25.MC.M3.json",
+      "url": "https://api.worldbank.org/v2/country/ALB;AND;ARE;AUT;BEL;BGR;BHR;BIH;BLR;CAN;CHE;CYP;CZE;DEU;DJI;DNK;DZA;EGY;ESP;EST;FIN;FRA;GBR;GRC;HRV;HUN;IRL;IRN;IRQ;ISL;ISR;ITA;JOR;JPN;KWT;LBN;LBY;LIE;LTU;LUX;LVA;MAR;MCO;MDA;MKD;MLT;MNE;MRT;NLD;NOR;OMN;POL;PRT;PSE;QAT;ROU;RUS;SAU;SMR;SRB;SVK;SVN;SWE;SYR;TUN;TUR;UKR;USA;XKX;YEM/indicator/EN.ATM.PM25.MC.M3?format=json&per_page=20000&date=2000:2026&source=2",
+      "sha256": "8df6df24a8408121f197a8ef219ac796b4747131556c5e01cbc026a4acf71d6a",
+      "last_updated": "2026-11-11",
+      "total": 1820
+    },
+    {
+      "file": "EN.ATM.PM25.MC.M3.metadata.json",
+      "url": "https://api.worldbank.org/v2/indicator/EN.ATM.PM25.MC.M3?format=json&source=2",
+      "sha256": "c6a8abe3aa5bbdaa57df11d1375b4d98d82cfc5f3ee02af04f1e9e3f8d2651aa",
+      "last_updated": null,
+      "total": 1
+    }
+  ],
+  "country_count": 70,
+  "observation_count": 19507,
+  "indicator_count": 14
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ohid_selected_regional_indicators",
+    "url": "https://fingertipsws.phe.org.uk/api/all_data/csv/by_indicator_id?indicator_ids=219,241,253,273,276,848,90933&area_type_id=6",
+    "checked_at": "2026-11-27",
+    "sha256": "0fdfc6339cbd7cd1c3e71912e349ef5ced74b24ad378dab42690d68bb425d859",
+    "note": "Seven selected statistical-region series still end in 2024/25; no value revisions found."
+  },
+  {
+    "id": "cms_state_residence",
+    "url": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/nationalhealthexpenddata/downloads/resident-state-estimates.zip",
+    "checked_at": "2026-11-27",
+    "sha256": "7b83c70dd379f7382a8d01ff808623b0003f6f8fa49c53b70c56f9d46b5737d4",
+    "note": "Current official archive contains 2020 state series; no newer state observations inserted."
+  }
+]

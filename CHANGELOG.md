@@ -1,3 +1,10 @@
+# 2026-11-27
+
+- Replaced US CDI health series with current, definition-preserving BRFSS histories through 2025 where published; recomputed forecasts and same-year crude burden.
+- Added 70-country WDI evidence layer with 14 indicators, 19,507 observations, source metadata, gap/lag reporting, same-year comparisons, map and CSV export.
+- Rechecked OHID statistical-region QOF and CMS state spending; retained actual latest published periods.
+- Added download/rebuild scripts, source hashes, denominator audit and regression checks.
+
 # Changelog
 
 All notable changes to this portfolio MVP are documented here.

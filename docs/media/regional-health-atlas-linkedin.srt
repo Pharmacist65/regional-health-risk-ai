@@ -1,0 +1,127 @@
+1
+00:00:00,150 --> 00:00:04,003
+Where should prevention begin? Explore the Regional Health Atlas: a public
+
+2
+00:00:04,003 --> 00:00:08,117
+health evidence explorer connecting disease burden, population, and care access
+
+3
+00:00:08,117 --> 00:00:09,419
+across the United States.
+
+4
+00:00:09,983 --> 00:00:14,341
+Start with the U.S. lens. Choose any of the fifty states or the District of
+
+5
+00:00:14,341 --> 00:00:18,467
+Columbia, then select diabetes, obesity, asthma, depression, high blood
+
+6
+00:00:18,467 --> 00:00:19,513
+pressure, or COPD.
+
+7
+00:00:20,083 --> 00:00:24,002
+Switch to Florida and explore obesity. Current CDC survey observations now
+
+8
+00:00:24,002 --> 00:00:28,079
+extend to twenty twenty five, where published. Every measure keeps its actual
+
+9
+00:00:28,079 --> 00:00:29,403
+observation year visible.
+
+10
+00:00:29,983 --> 00:00:33,888
+Now look at diabetes in Texas. The comparison chart uses an age adjusted rate.
+
+11
+00:00:33,888 --> 00:00:37,694
+The population burden estimate uses the crude rate and the same year's adult
+
+12
+00:00:37,694 --> 00:00:39,747
+population. Those are different measures.
+
+13
+00:00:40,316 --> 00:00:44,405
+Compare listed hospitals, health center sites, and pharmacy organizations per
+
+14
+00:00:44,405 --> 00:00:48,601
+one hundred thousand residents. Peer markers provide context. Directory density
+
+15
+00:00:48,601 --> 00:00:51,415
+does not measure appointment availability or quality.
+
+16
+00:00:51,983 --> 00:00:56,484
+Open the care directory. Choose hospitals, primary care, or pharmacies, search
+
+17
+00:00:56,484 --> 00:01:00,754
+public organization records, and follow the publisher's source. No patient
+
+18
+00:01:00,754 --> 00:01:01,735
+records are used.
+
+19
+00:01:02,316 --> 00:01:06,364
+Review the observed history beside a short horizon trend projection. Forecasts
+
+20
+00:01:06,364 --> 00:01:09,945
+are marked separately, with an exploratory uncertainty band and model
+
+21
+00:01:09,945 --> 00:01:13,422
+diagnostics. They are planning baselines, not clinical predictions.
+
+22
+00:01:13,983 --> 00:01:17,996
+Switch to California. Its latest published annual observation is twenty twenty
+
+23
+00:01:17,996 --> 00:01:21,906
+four. The peer comparison uses that same year across states, so newer values
+
+24
+00:01:21,906 --> 00:01:23,964
+are not silently mixed into the ranking.
+
+25
+00:01:24,516 --> 00:01:28,276
+Then explore the international country view: seventy countries, fourteen
+
+26
+00:01:28,276 --> 00:01:32,349
+indicators, and more than nineteen thousand official observations. Compare the
+
+27
+00:01:32,349 --> 00:01:34,804
+same year, see gaps, and download the evidence.
+
+28
+00:01:35,383 --> 00:01:39,623
+Definitions, denominators, source dates, and methods stay visible. Older series
+
+29
+00:01:39,623 --> 00:01:43,488
+remain clearly dated. The source code and reproducible data pipeline are
+
+30
+00:01:43,488 --> 00:01:45,366
+available in the public repository.
+
+31
+00:01:45,950 --> 00:01:50,095
+Explore the live atlas. Select a state. Ask a better prevention question.
+
+32
+00:01:50,095 --> 00:01:51,231
+Follow the evidence.

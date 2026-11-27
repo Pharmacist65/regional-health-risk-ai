@@ -1,3 +1,7 @@
+# November 2026 extension
+
+The current US BRFSS refresh and international country layer supersede the US health periods described in this historical source review. See [current methodology and sources](international_methodology.md) for the 27 November 2026 snapshot, 2025 US observations, country coverage, definition changes and remaining lags. Access-directory source periods below remain unchanged.
+
 # Research sources and comparability
 
 ## Scope

@@ -1,0 +1,54 @@
+{
+  "retrieved_at": "2026-11-27",
+  "inputs": [
+    {
+      "file": "adjusted.json",
+      "url": "https://data.cdc.gov/resource/d2rk-yvas.json?%24where=year+%3E%3D+2019+AND+break_out%3D%27Overall%27+AND+break_out_category%3D%27Overall%27+AND+%28%28questionid%3D%27_CASTHM1%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27_RFHYPE6%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27CHCCOPD3%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27DIABETE4%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27ADDEPEV3%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27_BMI5CAT%27+AND+responseid%3D%27RESP039%27%29%29&%24limit=50000&%24order=locationabbr%2Cquestionid%2Cyear",
+      "sha256": "218921050a5251c5fd290b0e676c096a73caaf5707a7f539c4cffad228bbf1e6"
+    },
+    {
+      "file": "crude.json",
+      "url": "https://data.cdc.gov/resource/dttw-5yxu.json?%24where=year+%3E%3D+2019+AND+break_out%3D%27Overall%27+AND+break_out_category%3D%27Overall%27+AND+%28%28questionid%3D%27_CASTHM1%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27_RFHYPE6%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27CHCCOPD3%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27DIABETE4%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27ADDEPEV3%27+AND+responseid%3D%27RESP046%27%29+OR+%28questionid%3D%27_BMI5CAT%27+AND+responseid%3D%27RESP039%27%29%29&%24limit=50000&%24order=locationabbr%2Cquestionid%2Cyear",
+      "sha256": "202fad9eb5c25deeda869d6fa420bd7df01f87283e2317dad68057080c66efd5"
+    },
+    {
+      "file": "population.csv",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/asrh/sc-est2025-alldata6.csv",
+      "sha256": "505fd45bfb15b96c0da1d67cf54d47b3b4cb8765a7814de6e0629dabd13258aa"
+    }
+  ],
+  "observations": 1791,
+  "periods": {
+    "asthma": {
+      "min": 2019,
+      "max": 2025,
+      "count": 349
+    },
+    "copd": {
+      "min": 2021,
+      "max": 2025,
+      "count": 248
+    },
+    "depression": {
+      "min": 2019,
+      "max": 2025,
+      "count": 349
+    },
+    "diabetes": {
+      "min": 2019,
+      "max": 2025,
+      "count": 349
+    },
+    "hypertension": {
+      "min": 2021,
+      "max": 2025,
+      "count": 147
+    },
+    "obesity": {
+      "min": 2019,
+      "max": 2025,
+      "count": 349
+    }
+  },
+  "note": "Single BRFSS question definition per series; no retired question backfill. CMS state expenditure remains 2020, the latest published state series verified separately."
+}

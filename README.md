@@ -1,5 +1,7 @@
 # Regional Preventive Health Analytics
 
+**Updated 27 November 2026:** US BRFSS disease histories now extend to 2025 where published. Added a separate international country explorer: **70 countries, 14 indicators, 19,507 observations**, covering Europe, MENA, Canada and Japan, plus a US national reference. Source dates, same-year comparisons, missingness, CSV export and provenance are visible. [International methodology](docs/international_methodology.md).
+
 [![Tests](https://github.com/Pharmacist65/regional-health-risk-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Pharmacist65/regional-health-risk-ai/actions/workflows/tests.yml)
 
 A decision-oriented public-health analytics portfolio with two review paths:
@@ -12,7 +14,7 @@ population, spending and healthcare access in one auditable regional view.
 > hypotheses are not causal findings.
 
 [Open the live England/USA regional explorer](https://pharmacist65.github.io/regional-health-risk-ai/)
-| [Watch the 28-second walkthrough](https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-demo.mp4)
+| [Watch the 112-second US walkthrough](https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-linkedin.mp4)
 
 [![Regional signal atlas showing California adult obesity signals](docs/images/social_preview.jpg)](https://pharmacist65.github.io/regional-health-risk-ai/)
 
@@ -52,9 +54,9 @@ The static app is published from the `docs/` directory at:
 | View | Health history | Population and burden | Healthcare access | Spending history |
 | --- | --- | --- | --- | --- |
 | England | OHID/NHS England QOF registered prevalence, indicator-dependent 2012/13-2024/25 | ONS mid-2024 population; exact QOF register count and denominator | CQC hospital and Doctors/GP locations; NHSBSA community/LPS pharmacies | HM Treasury identifiable health expenditure per head, 2020/21-2024/25 |
-| United States | CDC CDI age-adjusted adult prevalence, indicator-dependent 2019-2023 | Census Vintage 2025 population; 2023 crude prevalence applied to same-year adult population | CMS hospitals; HRSA health centers and primary-care HPSAs; active NPPES community/retail pharmacy organizations | CMS all-payer personal health care expenditure per capita, 1991-2020 |
+| United States | CDC BRFSS age-adjusted adult prevalence, question-dependent 2019–2025 | Census Vintage 2025 population; latest crude prevalence applied to same-year 2023/2024/2025 adult population | CMS hospitals; HRSA health centers and primary-care HPSAs; active NPPES community/retail pharmacy organizations | CMS all-payer personal health care expenditure per capita, 1991-2020 |
 
-Publisher freshness and full comparable history were rechecked on 2026-08-13.
+US health, OHID regional health and CMS state spending were rechecked on 2026-11-27; access directories retain the 2026-08-13 snapshot.
 The explorer uses every available observation for each selected current
 indicator definition. It does not splice retired definitions or revised rolling
 releases into one apparently continuous series.

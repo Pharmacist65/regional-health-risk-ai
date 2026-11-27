@@ -88,9 +88,10 @@ def test_health_history_matches_documented_comparable_periods():
         assert tuple(uk_periods.loc[metric]) == (2012, 2024, 13)
 
     us_periods = us.groupby("metric_key")["year"].agg(["min", "max", "nunique"])
-    assert tuple(us_periods.loc["hypertension"]) == (2019, 2023, 3)
-    for metric in US_METRICS - {"hypertension"}:
-        assert tuple(us_periods.loc[metric]) == (2019, 2023, 5)
+    assert tuple(us_periods.loc["hypertension"]) == (2021, 2025, 3)
+    assert tuple(us_periods.loc["copd"]) == (2021, 2025, 5)
+    for metric in US_METRICS - {"hypertension", "copd"}:
+        assert tuple(us_periods.loc[metric]) == (2019, 2025, 7)
 
 
 def test_spending_history_matches_documented_periods():
@@ -124,7 +125,8 @@ def test_forecasts_are_short_horizon_bounded_and_auditable():
 def test_dashboard_payload_preserves_boundaries_and_coverage():
     payload = json.loads(DASHBOARD_DATA.read_text(encoding="utf-8"))
 
-    assert payload["meta"]["extract_date"] == "2026-08-13"
+    assert payload["meta"]["regional_health_checked_at"] == "2026-11-27"
+    assert payload["meta"]["access_extract_date"] == "2026-08-13"
     assert "no patient-level" in payload["meta"]["data_boundary"].lower()
     assert "person-level records" in payload["meta"]["data_boundary"].lower()
     assert "must not be directly ranked" in payload["meta"]["cross_country_warning"]

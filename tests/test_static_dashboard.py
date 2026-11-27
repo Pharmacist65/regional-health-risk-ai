@@ -23,7 +23,7 @@ def test_static_dashboard_ids_are_unique_and_cover_javascript_targets():
     parser = IdParser()
     parser.feed(HTML_PATH.read_text(encoding="utf-8"))
     html_ids = set(parser.ids)
-    javascript = JAVASCRIPT_PATH.read_text(encoding="utf-8")
+    javascript = JAVASCRIPT_PATH.read_text(encoding="utf-8") + (ROOT / "docs/assets/international.js").read_text(encoding="utf-8")
     referenced_ids = set(re.findall(r'byId\("([^"]+)"\)', javascript))
 
     assert len(parser.ids) == len(html_ids)

@@ -6,7 +6,9 @@ records. The raw workbooks and source exports are intentionally not committed;
 the public repository keeps only the selected regional outputs needed by the
 static explorer and tests.
 
-Snapshot extract date: **2026-08-13**.
+US health and international data retrieved **2026-11-27**. Access snapshots retain **2026-08-13**. [Current coverage, definitions and rebuild commands](../../docs/international_methodology.md).
+
+New files: `international_health_history.csv` (70 countries, 14 indicators, 19,507 observations), `international_coverage.csv`, `international_manifest.json`, `us_refresh_manifest.json`, `us_burden_denominators.csv`, and `source_freshness_audit.json`. The manifests retain raw SHA-256 hashes, request URLs and source-specific publication dates.
 
 ## Output inventory
 
@@ -15,7 +17,7 @@ Snapshot extract date: **2026-08-13**.
 | `uk_regional_health_history.csv` | Nine English statistical regions | 2012/13-2024/25, indicator dependent | Seven QOF registered-prevalence series |
 | `uk_health_index_history.csv` | Nine English statistical regions | 2015-2021 | ONS Health Index scores |
 | `uk_regional_health_spending.csv` | Nine English statistical regions | 2020/21-2024/25 | Identifiable public expenditure on health per head |
-| `us_state_health_history.csv` | 50 states and District of Columbia | 2019-2023, indicator dependent | Six age-adjusted adult prevalence series |
+| `us_state_health_history.csv` | 50 states and District of Columbia | 2019–2025, question dependent; some states lag | Six current BRFSS question definitions, age-adjusted and crude rates |
 | `us_state_health_spending.csv` | 50 states and District of Columbia | 1991-2020 | All-payer personal health care expenditure per capita |
 | `regional_forecasts.csv` | Same health geographies | Two periods after each series | Recent-window OLS outputs and diagnostics |
 | `regional_access_summary.csv` | Nine English regions and 50 states plus DC | Latest source-specific snapshots | Population, facility counts, per-100,000 density and operating/shortage context |
@@ -65,7 +67,7 @@ itself validate provider licensure or credentials.
   prevalence and confidence limits are preserved separately for burden
   estimation. Territories are excluded.
 - England burden is the official QOF register count. US burden is a planning
-  estimate calculated from CDC crude prevalence and the same-year 2023 Census
+  estimate calculated from CDC crude prevalence and the same-year 2023/2024/2025 Census
   population aged 18+; its interval applies the CDC prevalence limits to that
   denominator.
 - Facility density is the selected directory record count per 100,000 current

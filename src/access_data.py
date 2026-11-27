@@ -724,6 +724,10 @@ def _add_metric_burden(entity: dict[str, Any], row: pd.Series, country_code: str
         crude_upper = metric.get("latest_crude_upper_ci")
         if crude_value is None or pd.isna(crude_value):
             continue
+        # A newer health release must never inherit an older population year.
+        if int(str(metric["latest_period"])[:4]) != int(row["burden_population_year"]):
+            metric.pop("burden", None)
+            continue
         adult_population = int(row["burden_adult_population"])
         metric["burden"] = {
             "kind": "modelled",

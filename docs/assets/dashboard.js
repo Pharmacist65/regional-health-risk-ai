@@ -6,7 +6,7 @@
   const GLOBE_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/globe.gl@2.46.1/dist/globe.gl.min.js";
   const state = {
     data: null,
-    country: "UK",
+    country: "USA",
     areaCode: null,
     metric: "diabetes",
     atlas: null,
@@ -30,7 +30,7 @@
   }
 
   function formatValue(value, digits = 1) {
-    if (!Number.isFinite(Number(value))) return "Not available";
+    if (value == null || !Number.isFinite(Number(value))) return "Not available";
     return Number(value).toLocaleString("en-GB", {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
@@ -38,7 +38,7 @@
   }
 
   function formatCurrency(value, currency) {
-    if (!Number.isFinite(Number(value))) return "Not available";
+    if (value == null || !Number.isFinite(Number(value))) return "Not available";
     return new Intl.NumberFormat(currency === "GBP" ? "en-GB" : "en-US", {
       style: "currency",
       currency,
@@ -47,7 +47,7 @@
   }
 
   function formatInteger(value) {
-    if (!Number.isFinite(Number(value))) return "Not available";
+    if (value == null || !Number.isFinite(Number(value))) return "Not available";
     return Math.round(Number(value)).toLocaleString("en-GB");
   }
 
@@ -163,7 +163,7 @@
     wrapper.appendChild(name);
     if (feature.atlas?.value != null) {
       const value = document.createElement("span");
-      value.textContent = `${formatValue(feature.atlas.value, 1)}% | ${feature.atlas.metricLabel}`;
+      value.textContent = `${formatValue(feature.atlas.value, 1)}% | ${feature.atlas.period} | ${feature.atlas.metricLabel}`;
       wrapper.appendChild(value);
     }
     const geography = document.createElement("small");
@@ -358,22 +358,26 @@
       const countryChanged = country !== this.country;
       this.country = country;
       const entityByCode = new Map(entities.map((entity) => [entity.area_code, entity]));
+      const selectedPeriod = entityByCode.get(selectedCode)?.metrics[metric]?.latest_period;
       const values = entities
-        .filter((entity) => entity.metrics[metric])
-        .map((entity) => Number(entity.metrics[metric].latest_value));
+        .map((entity) => entity.metrics[metric]?.history.find((point) => point.period === selectedPeriod)?.value)
+        .filter((value) => value != null)
+        .map(Number);
       const min = Math.min(...values);
       const max = Math.max(...values);
       const regions = this.geography.regions[country].features;
       regions.forEach((feature) => {
         const entity = entityByCode.get(feature.properties.area_code);
         const metricData = entity?.metrics[metric];
-        const value = metricData ? Number(metricData.latest_value) : null;
+        const observation = metricData?.history.find((point) => point.period === selectedPeriod);
+        const value = observation ? Number(observation.value) : null;
         feature.atlas = {
           role: "region",
           bounds: featureBounds(feature),
           entity,
           metricLabel: metricData?.label || "No matched indicator",
           value,
+          period: selectedPeriod,
           ratio: value == null || max === min ? 0.5 : (value - min) / (max - min),
           selected: feature.properties.area_code === selectedCode,
         };
@@ -445,6 +449,8 @@
         this.onSelect("USA", null);
       } else if (properties.area_code === "GBR") {
         this.onSelect("UK", null);
+      } else if (properties.kind === "country") {
+        window.dispatchEvent(new CustomEvent("atlas-country-select", { detail: properties.area_code }));
       }
     }
 
@@ -656,8 +662,12 @@
       svg.appendChild(svgElement("polygon", { points: bandPoints, class: "forecast-band" }));
     }
 
-    const observedPoints = observed.map((item) => `${x(item.year)},${y(item.value)}`).join(" ");
-    svg.appendChild(svgElement("polyline", { points: observedPoints, class: "observed-line" }));
+    // Missing survey years remain visible gaps; only connect adjacent observations.
+    observed.slice(1).forEach((item, index) => {
+      const previous = observed[index];
+      if (item.year - previous.year !== 1) return;
+      svg.appendChild(svgElement("line", { x1: x(previous.year), y1: y(previous.value), x2: x(item.year), y2: y(item.value), class: "observed-line" }));
+    });
     observed.forEach((item) => {
       const circle = svgElement("circle", { cx: x(item.year), cy: y(item.value), r: 4, class: "observed-dot" });
       const title = svgElement("title");
@@ -730,8 +740,11 @@
     });
 
     cleanSeries.forEach((item) => {
-      const linePoints = item.points.map((point) => `${x(point.year)},${y(point.value)}`).join(" ");
-      svg.appendChild(svgElement("polyline", { points: linePoints, class: `context-line-${item.style}` }));
+      item.points.slice(1).forEach((point, index) => {
+        const previous = item.points[index];
+        if (point.year - previous.year !== 1) return;
+        svg.appendChild(svgElement("line", { x1: x(previous.year), y1: y(previous.value), x2: x(point.year), y2: y(point.value), class: `context-line-${item.style}` }));
+      });
       item.points.forEach((point) => {
         const circle = svgElement("circle", { cx: x(point.year), cy: y(point.value), r: 3.5, class: `context-dot-${item.style}` });
         const title = svgElement("title");
@@ -776,10 +789,11 @@
 
   function renderRanking(entity, metric) {
     const peers = metricEntities()
+      .filter((item) => item.metrics[state.metric].history.some((point) => point.period === metric.latest_period))
       .map((item) => ({
         area_code: item.area_code,
         name: item.area_name,
-        value: Number(item.metrics[state.metric].latest_value),
+        value: Number(item.metrics[state.metric].history.find((point) => point.period === metric.latest_period).value),
       }))
       .sort((left, right) => right.value - left.value);
     const rank = peers.findIndex((item) => item.area_code === entity.area_code) + 1;
@@ -789,8 +803,8 @@
     const peerMedian = median(values);
     const comparisonPct = peerMedian ? ((Number(metric.latest_value) - peerMedian) / peerMedian) * 100 : 0;
     byId("peer-rank").textContent = `${rank} of ${peers.length}`;
-    byId("peer-comparison").textContent = `${Math.abs(comparisonPct).toFixed(1)}% ${comparisonPct >= 0 ? "above" : "below"} peer median`;
-    byId("ranking-count").textContent = `${peers.length} areas`;
+    byId("peer-comparison").textContent = `${Math.abs(comparisonPct).toFixed(1)}% ${comparisonPct >= 0 ? "above" : "below"} peer median | ${metric.latest_period}`;
+    byId("ranking-count").textContent = `${peers.length} areas | same period: ${metric.latest_period}`;
 
     const chart = byId("ranking-chart");
     chart.replaceChildren();
@@ -1249,7 +1263,7 @@
     renderContext(entity, metric);
     renderHypotheses(state.metric, Number(metric.latest_value), peerMedian);
     byId("cross-country-warning").textContent = state.data.meta.cross_country_warning;
-    byId("extract-date").textContent = `Source extract: ${state.data.meta.extract_date}`;
+    byId("extract-date").textContent = `US health refreshed: ${state.data.meta.regional_health_checked_at || state.data.meta.extract_date}. Access snapshot: ${state.data.meta.access_extract_date || state.data.meta.extract_date}. All charts show actual observation periods.`;
     byId("trend-chart").setAttribute("aria-label", `${metric.label} history and forecast for ${entity.area_name}`);
     byId("spending-chart").setAttribute("aria-label", `Health spending history for ${entity.area_name}`);
     state.atlas.setData(state.country, country.entities, state.metric, state.areaCode);
