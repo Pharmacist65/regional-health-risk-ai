@@ -1,8 +1,8 @@
 # Current globe walkthrough — November 2026
 
-[Watch the 90-second US-focused motion walkthrough](media/regional-health-atlas-motion.mp4). [English captions](media/regional-health-atlas-motion.srt).
+[Watch the 107-second US-focused motion walkthrough](media/regional-health-atlas-motion-v2.mp4). [English captions](media/regional-health-atlas-motion-v2.srt).
 
-The video uses the actual WebGL globe with deterministic camera movement, state and disease selections, actual aggregate values, and a short international country segment. English narration is synthetic; music is an original synthesized ambient track. The edited marketing presentation is separate from the application UI. The main globe now supports US states, England regions, Europe, MENA, Canada, Japan and the full country panel.
+The video uses the actual WebGL globe with a single camera controller and a complete lossless 60 fps frame sequence, state and disease selections, actual aggregate values, and a short international country segment. English male narration is generated locally with Kokoro; music is an original synthesized ambient track. The edited marketing presentation is separate from the application UI. The main globe now supports US states, England regions, Europe, MENA, Canada, Japan and the full country panel.
 
 ## Earlier walkthrough notes
 

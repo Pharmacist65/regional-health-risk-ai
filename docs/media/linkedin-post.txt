@@ -1,0 +1,18 @@
+How do you turn a state-level health statistic into something people can actually explore?
+
+I've been working on Regional Health Atlas, an interactive public-health project that brings official data into a navigable 3D globe.
+
+The U.S. view covers all 50 states and Washington, D.C. You can select a state, switch between health indicators, inspect the observed history, and look at population burden alongside hospitals, health centers and pharmacy directories.
+
+The update adds CDC BRFSS observations through 2025 where available. Source definitions and actual observation years stay visible, and state comparisons use the same year.
+
+I've also added a country-level view covering Europe, MENA, Canada and Japan: 70 countries and 14 indicators, including a U.S. reference.
+
+Built with Python, pandas and a static web interface. The data pipeline and methods are open, and the project uses aggregate data throughout.
+
+The video shows the updated workflow. I'd welcome feedback from people working in public health, pharmacy, health analytics or data visualization—especially on what would make this more useful in practice.
+
+Explore: https://pharmacist65.github.io/regional-health-risk-ai/
+Code: https://github.com/Pharmacist65/regional-health-risk-ai
+
+#PublicHealth #HealthData #DataVisualization #Python

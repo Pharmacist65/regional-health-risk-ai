@@ -1,0 +1,17 @@
+I’ve been updating Regional Health Atlas to make U.S. public-health data easier to explore.
+
+The starting point is the map: pick a state, choose an indicator such as diabetes or obesity, then look at prevalence, population context and healthcare access together.
+
+The U.S. view covers all 50 states and Washington, D.C., with official CDC BRFSS observations through 2025 where available. You can explore listed hospitals, health centers and pharmacies, follow the observed history, and inspect the assumptions behind short-term trend projections.
+
+A big part of the work has been keeping the source definitions and actual observation years visible. State comparisons use the same year, and missing data stays visible.
+
+I’ve also added international country views across Europe, the Middle East and North Africa, Canada and Japan. The country dataset now covers 70 countries and 14 indicators.
+
+Built with Python, pandas and JavaScript, with an open data pipeline and source code.
+
+I’d welcome feedback from people working in public health, healthcare analytics or healthtech.
+
+Explore: https://pharmacist65.github.io/regional-health-risk-ai/
+
+#PublicHealth #HealthData #DataVisualization #Python

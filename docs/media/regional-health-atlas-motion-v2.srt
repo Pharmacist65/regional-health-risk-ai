@@ -1,0 +1,91 @@
+1
+00:00:00,150 --> 00:00:04,715
+Public health data tells us more when we can explore it in context.
+
+2
+00:00:07,150 --> 00:00:11,737
+Start with the United States. Select a state on the globe, choose a
+
+3
+00:00:11,737 --> 00:00:15,758
+health indicator, and explore the evidence behind the numbers.
+
+4
+00:00:18,149 --> 00:00:24,114
+Here is Texas. Start with diabetes, then switch to obesity. Move across
+
+5
+00:00:24,114 --> 00:00:29,343
+to Florida and see how the state profile changes, with the observation
+
+6
+00:00:29,343 --> 00:00:30,673
+year kept in view.
+
+7
+00:00:31,233 --> 00:00:36,727
+In Texas, examine population burden beside prevalence. Age adjusted
+
+8
+00:00:36,727 --> 00:00:42,637
+rates support comparison. Estimated affected adults use crude prevalence
+
+9
+00:00:42,637 --> 00:00:45,433
+and the same year's adult population.
+
+10
+00:00:45,983 --> 00:00:51,000
+Look beyond the rate. Compare listed hospitals, health center sites, and
+
+11
+00:00:51,000 --> 00:00:55,595
+pharmacies per resident. Explore public care directories and their
+
+12
+00:00:55,595 --> 00:00:56,814
+official sources.
+
+13
+00:00:57,366 --> 00:01:02,538
+Follow the observed history. Compare states in the same year. Inspect
+
+14
+00:01:02,538 --> 00:01:07,787
+short horizon trend projections, clearly separated from observations,
+
+15
+00:01:07,787 --> 00:01:12,189
+with model diagnostics and an exploratory uncertainty band.
+
+16
+00:01:12,750 --> 00:01:17,805
+In California, the latest annual observation is twenty twenty four.
+
+17
+00:01:18,025 --> 00:01:22,531
+Comparisons use that same year, so you can see exactly what the data
+
+18
+00:01:22,531 --> 00:01:23,416
+represents.
+
+19
+00:01:23,983 --> 00:01:28,891
+Broaden the view across Europe, the Middle East and North Africa, Canada
+
+20
+00:01:28,891 --> 00:01:34,928
+and Japan. Seventy countries. Fourteen indicators. Source definitions,
+
+21
+00:01:34,928 --> 00:01:37,793
+missing data, and downloadable evidence.
+
+22
+00:01:38,349 --> 00:01:43,203
+Try the Regional Health Atlas. Pick a state, explore a question, and
+
+23
+00:01:43,203 --> 00:01:46,789
+follow the sources. I would love to hear what you think.

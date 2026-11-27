@@ -14,7 +14,7 @@ population, spending and healthcare access in one auditable regional view.
 > hypotheses are not causal findings.
 
 [Open the live England/USA regional explorer](https://pharmacist65.github.io/regional-health-risk-ai/)
-| [Watch the 90-second globe walkthrough](https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-motion.mp4)
+| [Watch the 107-second globe walkthrough](https://pharmacist65.github.io/regional-health-risk-ai/media/regional-health-atlas-motion-v2.mp4)
 
 [![Regional signal atlas showing California adult obesity signals](docs/images/social_preview.jpg)](https://pharmacist65.github.io/regional-health-risk-ai/)
 
