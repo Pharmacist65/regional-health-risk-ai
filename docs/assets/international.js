@@ -1,11 +1,11 @@
 // National evidence is kept separate from the subnational BRFSS/QOF lens.
 const byId = (id) => document.getElementById(id);
-const state = {data: null, geography: null, group: "Europe", country: "DEU", indicator: "SH.STA.DIAB.ZS", year: null};
+const state = {data: null, geography: null, group: "Europe", country: "DEU", indicator: "SH.STA.DIAB.ZS", year: null, active: false};
 const ns = "http://www.w3.org/2000/svg";
 const node = (tag, attrs = {}) => {const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v)); return el;};
 const text = (tag, value, attrs = {}) => {const el = node(tag, attrs); el.textContent = value; return el;};
 const entity = () => state.data.entities.find(e => e.code === state.country);
-const members = () => state.data.entities.filter(e => state.data.groups[state.group].includes(e.code));
+const members = () => state.group === "World" ? state.data.entities : state.data.entities.filter(e => state.data.groups[state.group].includes(e.code));
 const format = (v) => v == null ? "Not available" : Number(v).toLocaleString("en-US", {maximumFractionDigits: state.indicator === "SP.POP.TOTL" ? 0 : 2});
 const observation = (e) => e.metrics[state.indicator].history.find(p => p.year === state.year);
 function options(id, items, value) {
@@ -52,19 +52,6 @@ function table() {
   });
   if(!list.length){const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=4;cell.textContent="No countries match your search.";row.append(cell);body.append(row);}
 }
-function map() {
-  const target=byId("international-map");target.replaceChildren();
-  const svg=node("svg",{viewBox:"0 0 900 420","aria-label":"Country coverage map"});
-  const included=new Map(members().map(e=>[e.code,e]));
-  state.geography.countries.features.forEach(f=>{
-    const e=included.get(f.properties.area_code), polygons=f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates;
-    const d=polygons.flatMap(poly=>poly.map(ring=>ring.map(([lon,lat],i)=>`${i?"L":"M"}${((lon+180)*2.5).toFixed(1)},${((85-lat)*2.5).toFixed(1)}`).join(" ")+"Z")).join(" ");
-    const path=node("path",{d,fill:e?(e.code===state.country?"#f06d5c":observation(e)?"#20b49a":"#e5efeb"):"#e3e8e6",stroke:e?"#087965":"#fff","stroke-width":e?0.7:0.4,"fill-rule":"evenodd"});
-    path.append(text("title",e?`${e.name}: ${format(observation(e)?.value)} (${state.year??"no year"})`:f.properties.area_name));
-    if(e){path.setAttribute("role","button");path.setAttribute("tabindex","0");path.setAttribute("aria-label",`Select ${e.name}`);const select=()=>{state.country=e.code;byId("international-country").value=e.code;render();};path.addEventListener("click",select);path.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select();}});}
-    svg.append(path);
-  });target.append(svg);
-}
 function render() {
   const e=entity(),metric=state.data.indicators[state.indicator],p=observation(e),latest=e.metrics[state.indicator].latest;
   const present=members().filter(observation).length, age=p?Number(state.data.meta.retrieved_at.slice(0,4))-p.year:null;
@@ -81,8 +68,15 @@ function render() {
   byId("international-boundary").textContent=state.data.meta.comparability;
   byId("international-methodology").textContent=metric.source_note;
   byId("international-source").href=metric.source_url;
-  byId("international-map-title").textContent=`${state.group} · ${state.year??"no year"} coverage`;
-  chart();table();map();
+  chart();table();
+  if (state.active) {
+    options("area-select", members().map(e=>[e.code,e.name]), state.country);
+    options("metric-select", Object.entries(state.data.indicators).map(([id,m])=>[id,m.label]),state.indicator);
+    options("atlas-year-select", [...byId("international-year").options].map(o=>[o.value,o.textContent]), state.year ?? "");
+    window.dispatchEvent(new CustomEvent("atlas-global-render", {detail: {
+      group:state.group,entity:e,entities:members(),indicator:state.indicator,metric,year:state.year,
+    }}));
+  }
 }
 function exportCSV() {
   const quote=v=>`"${String(v??"").replaceAll('"','""')}"`;
@@ -96,7 +90,7 @@ async function init() {
     const responses=await Promise.all([fetch("assets/international_data.json"),fetch("assets/globe_geography.json")]);
     if(responses.some(r=>!r.ok))throw new Error("International data request failed");
     [state.data,state.geography]=await Promise.all(responses.map(r=>r.json()));
-    options("international-group",Object.keys(state.data.groups).map(g=>[g,g]),state.group);countries();
+    options("international-group",["World",...Object.keys(state.data.groups)].map(g=>[g,g]),state.group);countries();
     options("international-indicator",Object.entries(state.data.indicators).map(([id,m])=>[id,`${m.category} · ${m.label}`]),state.indicator);years(true);
     byId("international-snapshot").textContent=`${state.data.meta.country_count} countries · ${Object.keys(state.data.indicators).length} indicators · ${state.data.meta.observation_count.toLocaleString()} observations · retrieved ${state.data.meta.retrieved_at}`;
     byId("international-group").addEventListener("change",ev=>{state.group=ev.target.value;countries();years(true);render();});
@@ -104,8 +98,26 @@ async function init() {
     byId("international-indicator").addEventListener("change",ev=>{state.indicator=ev.target.value;years(true);render();});
     byId("international-year").addEventListener("change",ev=>{state.year=Number(ev.target.value);render();});
     byId("international-search").addEventListener("input",table);byId("international-export").addEventListener("click",exportCSV);
-    window.addEventListener("atlas-country-select",ev=>{const e=state.data.entities.find(e=>e.code===ev.detail);if(e){state.country=e.code;state.group=e.group;byId("international-group").value=e.group;countries();years(true);render();byId("international").scrollIntoView({behavior:"smooth"});}});
-    render();
+
+    if(state.active) activate(state.group); else render();
   }catch(error){byId("international-snapshot").textContent="International data could not be loaded. Serve the site over HTTP and reload.";console.error(error);}
 }
+function activate(group, code = null) {
+  state.active=true; state.group=group;
+  if(!state.data)return;
+  if(code)state.country=code;
+  byId("international-group").value=group;
+  countries();years(true);render();
+}
+window.addEventListener("atlas-global-scope",ev=>activate(ev.detail));
+window.addEventListener("atlas-global-deactivate",()=>{state.active=false;});
+window.addEventListener("atlas-global-country",ev=>{if(!state.data)return;state.country=ev.detail;byId("international-country").value=state.country;years(true);render();});
+window.addEventListener("atlas-global-indicator",ev=>{if(!state.data)return;state.indicator=ev.detail;byId("international-indicator").value=state.indicator;years(true);render();});
+window.addEventListener("atlas-global-year",ev=>{if(!state.data)return;state.year=ev.detail;byId("international-year").value=state.year;render();});
+window.addEventListener("atlas-ready",()=>{if(state.active&&state.data)render();});
+window.addEventListener("atlas-country-select",ev=>{
+  if(!state.data)return;
+  const e=state.data.entities.find(e=>e.code===ev.detail);
+  if(e)activate(state.group==="World"&&state.active?"World":e.group,e.code);
+});
 init();

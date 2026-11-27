@@ -1747,3 +1747,7 @@ footer small {
 .international-actions button {cursor:pointer;background:#e8f7f1;border:1px solid #b7d7c9;padding:10px;border-radius:4px}
 @media(max-width:900px) {.international-controls{grid-template-columns:1fr 1fr}.international-stats{grid-template-columns:1fr 1fr}.international-grid{grid-template-columns:1fr}.international-heading{display:block}.international-stats article{border-bottom:1px solid var(--line)}.international-stats strong{font-size:26px}}
 @media(max-width:520px) {.international-controls{grid-template-columns:1fr}.international-stats article{padding:16px}.international-table-heading{display:block}.international-panel{padding:16px}.international-table-heading input{max-width:none}.international-heading .section-context{max-width:none}.international-chart{min-height:150px}}
+
+.control-dock.is-international {grid-template-columns:1fr 1fr}
+.international-history {grid-template-columns:1fr}
+.international-history .international-chart {max-width:1000px;margin:0 auto}

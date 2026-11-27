@@ -86,13 +86,19 @@
         </div>
 
         <form class="control-dock" aria-label="Regional data controls">
-          <div class="control-group country-group">
-            <span class="control-label">Country lens</span>
-            <div class="segmented" role="group" aria-label="Country lens">
-              <button type="button" data-country="UK" aria-pressed="false">England</button>
-              <button type="button" data-country="USA" aria-pressed="true">USA</button>
-            </div>
-          </div>
+          <label class="control-group country-group">
+            <span class="control-label">Data view</span>
+            <select id="scope-select" aria-label="Data view">
+              <option value="USA" selected>USA · states</option>
+              <option value="UK">England · regions</option>
+              <option value="World">World · 70 countries</option>
+              <option value="Europe">Europe · countries</option>
+              <option value="MENA">MENA · countries</option>
+              <option value="Canada">Canada</option>
+              <option value="Japan">Japan</option>
+              <option value="United States">USA · national</option>
+            </select>
+          </label>
           <label class="control-group">
             <span class="control-label">Area</span>
             <select id="area-select"></select>
@@ -101,6 +107,7 @@
             <span class="control-label">Indicator</span>
             <select id="metric-select"></select>
           </label>
+          <label class="control-group" id="atlas-year-control" hidden><span class="control-label">Observation year</span><select id="atlas-year-select"></select></label>
           <p class="coverage-note" id="coverage-note"></p>
           <a class="coverage-note international-shortcut" href="#international">Explore Europe, MENA, Canada and Japan</a>
         </form>
@@ -133,6 +140,51 @@
           <strong id="spending-value">&mdash;</strong>
           <small id="spending-period">&mdash;</small>
         </article>
+      </section>
+
+      <section class="international-band" hidden id="international" aria-labelledby="international-title">
+        <div class="international-heading">
+          <div><p class="eyebrow">Europe · MENA · Canada · Japan</p><h2 id="international-title">A wider view of population health</h2></div>
+          <p id="international-snapshot" class="section-context" role="status">Loading official country data…</p>
+        </div>
+        <p class="international-intro">Explore national health outcomes, disease burden, spending and capacity. Select a country directly on the globe or use the controls above. Compare countries in the same observation year.</p>
+        <form class="international-controls" hidden aria-label="International data controls">
+          <label>Region<select id="international-group"></select></label>
+          <label>Country<select id="international-country"></select></label>
+          <label>Indicator<select id="international-indicator"></select></label>
+          <label>Compare in year<select id="international-year"></select></label>
+        </form>
+        <div class="international-stats" aria-live="polite">
+          <article><span>Selected observation</span><strong id="international-value">—</strong><small id="international-unit"></small></article>
+          <article><span>Observation year</span><strong id="international-period">—</strong><small id="international-age"></small></article>
+          <article><span>Same-year coverage</span><strong id="international-coverage">—</strong><small id="international-missing"></small></article>
+          <article><span>Selected country's latest year</span><strong id="international-latest">—</strong><small>Latest available is specific to each indicator</small></article>
+        </div>
+        <div class="international-grid international-history">
+          <article class="international-panel">
+            <h3 id="international-trend-title">Observed history</h3>
+            <div id="international-chart" class="international-chart" role="img"></div>
+            <p id="international-trend-note" class="international-note"></p>
+          </article>
+        </div>
+        <div class="international-grid international-details">
+          <article class="international-panel">
+            <div class="international-table-heading"><h3>Same-year country comparison</h3><label>Find country<input id="international-search" type="search" placeholder="Search countries" /></label></div>
+            <p class="international-note">Values are descriptive, sorted by value. Higher does not always mean healthier. Missing observations are displayed explicitly.</p>
+            <div class="international-table-wrap" tabindex="0" role="region" aria-label="Country comparison table">
+              <table class="international-table"><thead><tr><th>Country</th><th>Value</th><th>Year</th><th>Latest year</th></tr></thead><tbody id="international-table"></tbody></table>
+            </div>
+          </article>
+          <article class="international-panel international-provenance">
+            <p class="eyebrow">Trace every observation</p><h3>Definition and data quality</h3>
+            <p id="international-definition"></p>
+            <dl><dt>Underlying publisher</dt><dd id="international-publisher"></dd><dt>WDI release updated</dt><dd id="international-release"></dd><dt>Selected country's latest status</dt><dd id="international-quality"></dd></dl>
+            <p id="international-boundary" class="international-note"></p>
+            <details><summary>Publisher methodology</summary><p id="international-methodology"></p></details>
+            <div class="international-actions"><a id="international-source" target="_blank" rel="noreferrer">Open indicator source</a><button id="international-export" type="button">Download region history CSV</button><a href="assets/international_data.json" download>Full data JSON</a></div>
+            <p class="international-note">International diabetes estimates (ages 20–79) use a different population and method from England QOF and US BRFSS. Country values are not substituted for states or provinces. <a href="international_methodology.md">Coverage and methodology</a></p>
+          </article>
+        </div>
       </section>
 
       <section class="access-band" id="access" aria-labelledby="access-title">
@@ -321,56 +373,6 @@
           </p>
         </div>
         <div id="hypothesis-list" class="hypothesis-list"></div>
-      </section>
-
-      <section class="international-band" id="international" aria-labelledby="international-title">
-        <div class="international-heading">
-          <div><p class="eyebrow">Europe · MENA · Canada · Japan</p><h2 id="international-title">A wider view of population health</h2></div>
-          <p id="international-snapshot" class="section-context" role="status">Loading official country data…</p>
-        </div>
-        <p class="international-intro">Explore national health outcomes, disease burden, spending and capacity. Choose a country and an indicator, then compare countries in the same observation year.</p>
-        <form class="international-controls" aria-label="International data controls">
-          <label>Region<select id="international-group"></select></label>
-          <label>Country<select id="international-country"></select></label>
-          <label>Indicator<select id="international-indicator"></select></label>
-          <label>Compare in year<select id="international-year"></select></label>
-        </form>
-        <div class="international-stats" aria-live="polite">
-          <article><span>Selected observation</span><strong id="international-value">—</strong><small id="international-unit"></small></article>
-          <article><span>Observation year</span><strong id="international-period">—</strong><small id="international-age"></small></article>
-          <article><span>Same-year coverage</span><strong id="international-coverage">—</strong><small id="international-missing"></small></article>
-          <article><span>Selected country's latest year</span><strong id="international-latest">—</strong><small>Latest available is specific to each indicator</small></article>
-        </div>
-        <div class="international-grid">
-          <article class="international-panel">
-            <h3 id="international-map-title">Country coverage</h3>
-            <div id="international-map" class="international-map" role="group" aria-label="Select a country on the world map"></div>
-            <p class="international-note">Green: observation in the selected year. Outline: included country with no observation in that year. Use the country selector for small countries.</p>
-          </article>
-          <article class="international-panel">
-            <h3 id="international-trend-title">Observed history</h3>
-            <div id="international-chart" class="international-chart" role="img"></div>
-            <p id="international-trend-note" class="international-note"></p>
-          </article>
-        </div>
-        <div class="international-grid international-details">
-          <article class="international-panel">
-            <div class="international-table-heading"><h3>Same-year country comparison</h3><label>Find country<input id="international-search" type="search" placeholder="Search countries" /></label></div>
-            <p class="international-note">Values are descriptive, sorted by value. Higher does not always mean healthier. Missing observations are displayed explicitly.</p>
-            <div class="international-table-wrap" tabindex="0" role="region" aria-label="Country comparison table">
-              <table class="international-table"><thead><tr><th>Country</th><th>Value</th><th>Year</th><th>Latest year</th></tr></thead><tbody id="international-table"></tbody></table>
-            </div>
-          </article>
-          <article class="international-panel international-provenance">
-            <p class="eyebrow">Trace every observation</p><h3>Definition and data quality</h3>
-            <p id="international-definition"></p>
-            <dl><dt>Underlying publisher</dt><dd id="international-publisher"></dd><dt>WDI release updated</dt><dd id="international-release"></dd><dt>Selected country's latest status</dt><dd id="international-quality"></dd></dl>
-            <p id="international-boundary" class="international-note"></p>
-            <details><summary>Publisher methodology</summary><p id="international-methodology"></p></details>
-            <div class="international-actions"><a id="international-source" target="_blank" rel="noreferrer">Open indicator source</a><button id="international-export" type="button">Download region history CSV</button><a href="assets/international_data.json" download>Full data JSON</a></div>
-            <p class="international-note">International diabetes estimates (ages 20–79) use a different population and method from England QOF and US BRFSS. Country values are not substituted for states or provinces. <a href="international_methodology.md">Coverage and methodology</a></p>
-          </article>
-        </div>
       </section>
 
       <section class="methods-band" id="methods" aria-labelledby="methods-title">

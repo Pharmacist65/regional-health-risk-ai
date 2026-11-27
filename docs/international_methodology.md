@@ -34,7 +34,9 @@ The source release reports an update of 11 November 2026.
 | Current tobacco use, age standardized, ages 15+ | 2024 | WHO estimates via WDI |
 | Population-weighted PM2.5 exposure | 2023 | Source model documented in WDI metadata |
 
-These are panel maxima, not a promise of that year for every country. The UI
+These are panel maxima, not a promise of that year for every country. The rotating main globe displays supported countries directly. The top data-view
+selector switches between US states, England regions, Europe, MENA, Canada, Japan
+and all countries. Country clicks update the same globe and indicator controls. The UI
 shows the selected country's latest observation, selected comparison year,
 same-year coverage and missing countries. A lag exceeding three years is
 flagged; this is a descriptive freshness threshold, not a validity judgement.

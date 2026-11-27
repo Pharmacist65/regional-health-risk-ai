@@ -10,6 +10,7 @@
     areaCode: null,
     metric: "diabetes",
     atlas: null,
+    mode: "regional",
     facilityCategory: "hospital",
     facilityCache: new Map(),
     facilityPayload: null,
@@ -163,7 +164,7 @@
     wrapper.appendChild(name);
     if (feature.atlas?.value != null) {
       const value = document.createElement("span");
-      value.textContent = `${formatValue(feature.atlas.value, 1)}% | ${feature.atlas.period} | ${feature.atlas.metricLabel}`;
+      value.textContent = `${formatValue(feature.atlas.value, 1)} ${feature.atlas.unit || "%"} | ${feature.atlas.period} | ${feature.atlas.metricLabel}`;
       wrapper.appendChild(value);
     }
     const geography = document.createElement("small");
@@ -355,8 +356,10 @@
     }
 
     setData(country, entities, metric, selectedCode) {
+      this.lens = "regional";
       const countryChanged = country !== this.country;
       this.country = country;
+      this.geography.countries.features.forEach((feature) => { feature.atlas = {role: "context"}; });
       const entityByCode = new Map(entities.map((entity) => [entity.area_code, entity]));
       const selectedPeriod = entityByCode.get(selectedCode)?.metrics[metric]?.latest_period;
       const values = entities
@@ -412,6 +415,42 @@
       this.globe.pointOfView(pointOfView, this.reducedMotion ? 0 : 950);
     }
 
+    setInternationalData(detail) {
+      this.lens = "international";
+      const changed = this.country !== detail.group || this.internationalSelected !== detail.entity.code;
+      this.country = detail.group;
+      this.internationalSelected = detail.entity.code;
+      const entities = new Map(detail.entities.map((entity) => [entity.code, entity]));
+      const values = detail.entities.map((entity) => entity.metrics[detail.indicator].history.find((p) => p.year === detail.year)?.value).filter((v) => v != null);
+      const min = Math.min(...values), max = Math.max(...values);
+      this.features = this.geography.countries.features;
+      this.features.forEach((feature) => {
+        const entity = entities.get(feature.properties.area_code);
+        const point = entity?.metrics[detail.indicator].history.find((p) => p.year === detail.year);
+        feature.atlas = {
+          role: entity ? "region" : "context",
+          bounds: featureBounds(feature), entity,
+          metricLabel: detail.metric.label, unit: detail.metric.unit, period: detail.year,
+          value: point?.value ?? null,
+          ratio: point == null || max === min ? 0.5 : (point.value - min) / (max - min),
+          selected: feature.properties.area_code === detail.entity.code,
+        };
+      });
+      this.selectedFeature = this.features.find((feature) => feature.atlas.selected) || null;
+      this.hoveredFeature = null;
+      if (this.tooltip) this.tooltip.hidden = true;
+      const lat = detail.entity.latitude ?? 25, lng = detail.entity.longitude ?? 0;
+      if (this.globe) {
+        this.globe.hexPolygonsData(this.features);
+        this.refreshVisualState();
+        if (changed) this.globe.pointOfView({lat, lng, altitude: detail.entity.code === "CAN" ? 2.2 : 1.85}, this.reducedMotion ? 0 : 1050);
+      } else {
+        this.fallbackRotation = lng;
+        this.buildFallbackSamples();
+        this.drawFallback();
+      }
+    }
+
     featureColour(feature) {
       if (feature === this.hoveredFeature) return "#8dffd0";
       if (feature.atlas?.selected) return "#57efb4";
@@ -443,6 +482,10 @@
     selectFeature(feature) {
       if (!feature || !this.onSelect) return;
       const properties = feature.properties;
+      if (this.lens === "international" && properties.kind === "country") {
+        window.dispatchEvent(new CustomEvent("atlas-country-select", { detail: properties.area_code }));
+        return;
+      }
       if (properties.kind === "region") {
         this.onSelect(properties.country, properties.area_code);
       } else if (properties.area_code === "USA") {
@@ -1269,6 +1312,32 @@
     state.atlas.setData(state.country, country.entities, state.metric, state.areaCode);
   }
 
+  function showLens(international) {
+    state.mode = international ? "international" : "regional";
+    document.querySelector(".control-dock").classList.toggle("is-international", international);
+    document.querySelectorAll("main > section").forEach((section) => {
+      if (section.classList.contains("atlas")) return;
+      section.hidden = section.id === "international" ? !international : international;
+    });
+    byId("atlas-year-control").hidden = !international;
+  }
+
+  function selectScope(scope, areaCode = null) {
+    byId("scope-select").value = scope;
+    if (scope === "USA" || scope === "UK") {
+      showLens(false);
+      window.dispatchEvent(new CustomEvent("atlas-global-deactivate"));
+      state.country = scope;
+      state.areaCode = areaCode;
+      resetFacilityView();
+      populateControls();
+      render();
+    } else {
+      showLens(true);
+      window.dispatchEvent(new CustomEvent("atlas-global-scope", {detail: scope}));
+    }
+  }
+
   async function init() {
     try {
       const globeLoad = loadScript(GLOBE_SCRIPT_URL).catch((error) => {
@@ -1286,14 +1355,25 @@
       const geography = await geographyResponse.json();
       await globeLoad;
       state.atlas = new RegionalAtlas(byId("atlas-globe"), geography, (country, areaCode) => {
-        state.country = country;
-        state.areaCode = areaCode;
-        resetFacilityView();
-        populateControls();
-        render();
+        selectScope(country, areaCode);
       });
       populateControls();
       render();
+
+      byId("scope-select").addEventListener("change", (event) => selectScope(event.target.value));
+      byId("atlas-year-select").addEventListener("change", (event) => window.dispatchEvent(new CustomEvent("atlas-global-year", {detail: Number(event.target.value)})));
+      document.querySelectorAll('a[href="#international"]').forEach((link) => link.addEventListener("click", (event) => {
+        event.preventDefault(); selectScope("World"); byId("atlas").scrollIntoView({behavior: "smooth"});
+      }));
+      window.addEventListener("atlas-global-render", (event) => {
+        const detail = event.detail;
+        showLens(true);
+        byId("scope-select").value = detail.group;
+        byId("atlas-summary").textContent = `${detail.entity.name} | ${detail.metric.label} | ${detail.year ?? "No published observation"}`;
+        byId("coverage-note").textContent = `${detail.group}: country-level ${detail.metric.unit}. Globe colours compare the same observation year (${detail.year ?? "none"}); grey means no observation. Click a country or choose above.`;
+        state.atlas.setInternationalData(detail);
+      });
+      window.dispatchEvent(new CustomEvent("atlas-ready"));
 
       document.querySelectorAll("[data-country]").forEach((button) => {
         button.addEventListener("click", () => {
@@ -1305,11 +1385,17 @@
         });
       });
       byId("area-select").addEventListener("change", (event) => {
+        if (state.mode === "international") {
+          window.dispatchEvent(new CustomEvent("atlas-global-country", {detail: event.target.value})); return;
+        }
         state.areaCode = event.target.value;
         resetFacilityView();
         render();
       });
       byId("metric-select").addEventListener("change", (event) => {
+        if (state.mode === "international") {
+          window.dispatchEvent(new CustomEvent("atlas-global-indicator", {detail: event.target.value})); return;
+        }
         state.metric = event.target.value;
         render();
       });
